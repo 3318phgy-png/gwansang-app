@@ -466,3 +466,17 @@ button { font-family: inherit; cursor: pointer; }
 .sister-app .sa-go { font-weight: 800; color: var(--violet); white-space: nowrap; margin-left: 6px; }
 .sister-app:hover .sa-go span { display: inline-block; transform: translateX(3px); transition: transform .15s ease; }
 @media (max-width: 760px) { .hero-text .sister-app { text-align: center; } }
+
+/* 첫 화면 안내 글 */
+.home-guide { margin-top: 18px; line-height: 1.75; word-break: keep-all; }
+.home-guide h2 { font-size: 20px; margin: 0 0 12px; }
+.home-guide h3 { font-size: 16px; margin: 18px 0 8px; }
+.home-guide p { margin: 10px 0; color: var(--ink); font-size: 15px; }
+.hg-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.hg-steps li b { display: block; color: var(--violet); }
+.hg-steps li span { color: var(--ink2); font-size: 14.5px; }
+.hg-faq { margin: 0; }
+.hg-faq dt { font-weight: 800; margin-top: 10px; font-size: 15px; }
+.hg-faq dd { margin: 2px 0 0; color: var(--ink2); font-size: 14.5px; }
+.hg-more { font-size: 14px; color: var(--ink2); }
+.hg-more a { color: var(--violet); }

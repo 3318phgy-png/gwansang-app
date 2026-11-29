@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import(join(ROOT, "js/content.js"));
 const { FIGURES } = await import(join(ROOT, "js/figures.js"));
+const { PARTS_ARTICLE, FORTUNE_ARTICLE, BOOKS_ARTICLE } = await import(join(ROOT, "tools/hub-articles.mjs"));
 const { BOOKS, FACE_SHAPES, PALACES, FIVE_ORGANS, PART_READINGS, EAR_TYPES, FORTUNES, FORTUNE_LINES,
   AGE_LINES, MAKEUP_TIPS, GROOMING_TIPS, METRIC_LABELS } = C;
 
@@ -251,7 +252,9 @@ emit("/parts", page({
   <section class="card"><div class="part-cards">${Object.entries(PART_SLUG).map(([k, s]) => {
     const P = PART_READINGS[k]; const o = organOf[k] ? FIVE_ORGANS[organOf[k]] : null;
     return `<a href="/parts/${s}"><span class="em">${k === "ear" ? "👂" : P.emoji}</span><b>${PART_TITLE[k]} 관상</b><small>${esc(o ? o.title : P ? P.organ : "")}</small></a>`;
-  }).join("")}</div></section>`,
+  }).join("")}</div></section>
+  ${adMid}
+  ${PARTS_ARTICLE}`,
 }));
 
 // ── 운세별 관상 ──────────────────────────────────────────
@@ -288,7 +291,9 @@ emit("/fortune", page({
   path: "/fortune", title: "운세별 관상 · 재물운 연애운 결혼운 학업운 얼굴 특징 | 관상도사",
   desc: "재물운, 연애운, 결혼·부부운, 취업운, 학업운, 건강운, 사업운, 명예운, 자식운, 인복까지. 운마다 얼굴 어디를 보는지, 운을 여는 방법까지 정리했어요.",
   h1: "🍀 운세별 관상", eyebrow: "생활 · 상황별 관상", crumbs: [{ name: "운세별 관상", path: "/fortune" }],
-  body: `<section class="card"><div class="part-cards">${FORTUNES.map((f) => `<a href="/fortune/${f.id}" style="--c:${f.color}"><span class="em">${f.emoji}</span><b>${esc(f.name)}</b><small>${esc(Object.keys(f.weights).slice(0, 3).map(LABEL).join(" · "))}</small></a>`).join("")}</div></section>`,
+  body: `<section class="card"><div class="part-cards">${FORTUNES.map((f) => `<a href="/fortune/${f.id}" style="--c:${f.color}"><span class="em">${f.emoji}</span><b>${esc(f.name)}</b><small>${esc(Object.keys(f.weights).slice(0, 3).map(LABEL).join(" · "))}</small></a>`).join("")}</div></section>
+  ${adMid}
+  ${FORTUNE_ARTICLE}`,
 }));
 
 // ── 얼굴형 · 십이궁 · 3대 고전 ───────────────────────────
@@ -314,7 +319,7 @@ emit("/books", page({
   path: "/books", title: "관상학 3대 고전 · 마의상법 유장상법 신상전편 | 관상도사",
   desc: "국내 관상가들이 '3대 상서'로 꼽는 마의상법(麻衣相法), 유장상법(柳莊相法), 신상전편(神相全編)을 쉽게 소개합니다.",
   h1: "📜 관상학 3대 고전", eyebrow: "이 서비스가 참고한 책", crumbs: [{ name: "3대 고전", path: "/books" }],
-  body: BOOKS.map((b) => `<section class="card prose" style="border-top:5px solid ${b.color}"><h2>${esc(b.name)} <small>${esc(b.hanja)} · ${esc(b.era)}</small></h2><p>${esc(b.desc)}</p><div class="tagrow">${b.key.map((k) => `<span>${esc(k)}</span>`).join("")}</div></section>`).join("\n"),
+  body: BOOKS.map((b) => `<section class="card prose" style="border-top:5px solid ${b.color}"><h2>${esc(b.name)} <small>${esc(b.hanja)} · ${esc(b.era)}</small></h2><p>${esc(b.desc)}</p><div class="tagrow">${b.key.map((k) => `<span>${esc(k)}</span>`).join("")}</div></section>`).join("\n") + "\n" + adMid + "\n" + BOOKS_ARTICLE,
 }));
 
 // ── 없는 주소 안내 (404) ─────────────────────────────────
