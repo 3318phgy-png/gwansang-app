@@ -516,3 +516,11 @@ a { color: var(--violet); }
 .sister-app .sa-go { font-weight: 800; color: var(--violet); white-space: nowrap; }
 .sister-app:hover .sa-go span { display: inline-block; transform: translateX(3px); transition: transform .15s ease; }
 @media (max-width: 760px) { .hero-text .sister-app { text-align: center; } }
+
+/* Face-reading guide links on every home page (to the article pages) */
+.guide-links { margin: 18px 0; }
+.guide-links h2 { font-family: var(--display); font-size: clamp(20px, 2.6vw, 26px); margin: 0 0 6px; }
+.guide-links p { color: var(--ink2); margin: 0 0 12px; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.guide-grid a { display: block; text-decoration: none; padding: 12px 14px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 14.5px; }
+.guide-grid a:hover { border-color: var(--violet); color: var(--violet); }
