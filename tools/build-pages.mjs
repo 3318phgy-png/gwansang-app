@@ -1,7 +1,7 @@
 // =====================================================================
 //  tools/build-pages.mjs — readable article pages for every language edition
 //  Builds, for each language (English at the root, others in /zh /es /fr /ru /de /ja):
-//    /figures, /figures/<id>      36 famous faces (hub + one page each)
+//    /figures, /figures/<id>      35 famous faces (hub + one page each)
 //    /parts,   /parts/<slug>      7 facial features (hub + one page each)
 //    /fortune, /fortune/<id>      10 lucks (hub + one page each)
 //    /shapes  /palaces  /books    Five Element faces · Twelve Palaces · three classics

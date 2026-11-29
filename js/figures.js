@@ -121,14 +121,6 @@ export const FIGURES = [
     fortunes: { "Fame": 100, "Health": 95, "Social": 94 },
     text: "Muhammad Ali famously called himself 'The Greatest' — and face readers would point first to his remarkably balanced, symmetrical face. In the classics, balance is the highest compliment: even energy, steady health and a fair, trustworthy presence. His bright, alert eyes show the quick reflexes and sharp wit behind lines like 'float like a butterfly, sting like a bee.' A confident, playful smile forms a crescent moon mouth that drew fans everywhere he went, and a solid jaw signals the toughness to keep getting back up. The classics say a great face combines strength and charm. Ali had both — in the ring and far beyond it.",
   },
-  {
-    id: "buffett", gender: "m", name: "Warren Buffett", region: "icon", era: "USA · 1930–", role: "Investor · Berkshire Hathaway",
-    emoji: "📈", color: "#2e9e6a", shape: "earth",
-    profile: { noseWidth: 1.6, noseLen: 0.8, browThick: 1.2, mouthCorner: 0.8, smile: 1.0, lower: 1.2, jawWidth: 0.8, upper: 0.8 },
-    parts: ["Full, rounded nose", "Strong, bushy brows", "Solid lower face"],
-    fortunes: { "Money": 100, "Health": 92, "Social": 90 },
-    text: "The 'Oracle of Omaha' has what face readers might call a Money Luck textbook face. The star feature is his full, rounded nose with sturdy nostril wings. The nose is the Wealth Palace, and the wings are its doors — when the doors are solid, money that comes in doesn't leak out. Fitting for the man whose first rule is 'Never lose money.' His strong brows show patience and conviction — the willpower to hold an investment for decades — and his solid lower face is the classic 'late-game' wealth sign that grows richer with age. Add a friendly, upturned smile and a steady Earth-face outline, and you get trust that attracts both people and capital.",
-  },
   // ─────────────── More Legends of History ───────────────
   {
     id: "davinci", gender: "m", name: "Leonardo da Vinci", region: "legend", era: "Italy · 1452–1519", role: "Artist, inventor & genius",
