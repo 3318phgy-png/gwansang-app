@@ -1,7 +1,7 @@
 // =====================================================================
 //  tools/build-pages.mjs — 검색에 걸리는 정적 페이지 만들기
 //  앱이 쓰는 데이터(js/content.js, js/figures.js)로 아래 페이지를 생성합니다.
-//    /figures, /figures/<id>      인물 관상 (모아 보기 + 38명)
+//    /figures, /figures/<id>      인물 관상 (모아 보기 + 22명, 역사 속 인물만)
 //    /parts,   /parts/<slug>      부위별 관상 (모아 보기 + 7개)
 //    /fortune, /fortune/<id>      운세별 관상 (모아 보기 + 10개)
 //    /shapes  /palaces  /books    얼굴형(오행) · 십이궁 · 3대 고전
@@ -104,7 +104,7 @@ function page({ path, title, desc, lead, h1, eyebrow, crumbs = [], body, jsonld 
     <section class="more card">
       <h2>📚 관상 백과 더 보기</h2>
       <div class="link-grid">
-        <a href="/parts">👁️ 부위별 관상 보는 법</a><a href="/fortune">🍀 운세별 관상</a><a href="/figures">🌏 인물 관상 38인</a>
+        <a href="/parts">👁️ 부위별 관상 보는 법</a><a href="/fortune">🍀 운세별 관상</a><a href="/figures">🌏 인물 관상 22인</a>
         <a href="/shapes">🧭 오행 얼굴형</a><a href="/palaces">🗺️ 얼굴 지도 십이궁</a><a href="/books">📜 관상학 3대 고전</a>
       </div>
     </section>
@@ -198,9 +198,9 @@ for (const f of FIGURES) {
     group("🌍 해외 · 여성", FIGURES.filter((f) => f.region === "해외" && f.gender === "f")),
   ].join("\n");
   emit("/figures", page({
-    path: "/figures", title: "인물 관상 38인 · 위인과 스타의 얼굴로 본 성공 비결 | 관상도사",
-    desc: "세종대왕, 이순신, 손흥민, 유재석, 아이유부터 링컨, 아인슈타인, 오드리 헵번까지 국내외 38인의 관상을 3대 관상 고전으로 풀어 봤어요.",
-    h1: "🌏 인물 관상 38인", eyebrow: "인물 관상 리서치", crumbs: [{ name: "인물 관상", path: "/figures" }], body,
+    path: "/figures", title: "인물 관상 22인 · 역사 속 위인의 얼굴로 본 성공 비결 | 관상도사",
+    desc: "세종대왕, 이순신, 유관순부터 링컨, 아인슈타인, 오드리 헵번까지 역사 속 국내외 위인 22인의 관상을 3대 관상 고전으로 풀어 봤어요.",
+    h1: "🌏 인물 관상 22인", eyebrow: "인물 관상 리서치", crumbs: [{ name: "인물 관상", path: "/figures" }], body,
   }));
 }
 
