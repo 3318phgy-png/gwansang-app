@@ -14,7 +14,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { L, LANG_ORDER } from "./i18n-pages.mjs";
+import { L, LANG_ORDER, CONTACT } from "./i18n-pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://myfacefate.com";
@@ -137,7 +137,7 @@ ${menu}
         <p class="f-logo"><span class="logo-mark sm">相</span> MyFace<em>Fate</em></p>
         <p class="small">${esc(T.footTag)}</p>
       </div>
-      <p class="small links"><a href="${P}/about">${T.about}</a> · <a href="${P}/privacy">${T.privacy}</a> · <a href="${P}/terms">${T.terms}</a> · ${footLangs} · © 2026 MyFaceFate</p>
+      <p class="small links"><a href="${P}/about">${T.about}</a> · <a href="${P}/privacy">${T.privacy}</a> · <a href="${P}/terms">${T.terms}</a> · <a href="${P}/contact">${CONTACT[lang].label}</a> · ${footLangs} · © 2026 MyFaceFate</p>
     </div>
   </footer>
   <script type="module">import { fillAds } from "/js/ads.js"; fillAds();</script>
@@ -315,12 +315,24 @@ async function build(lang) {
   }));
 }
 
-for (const lang of LANG_ORDER) await build(lang);
+// Contact page
+function buildContact(lang) {
+  const K = CONTACT[lang], P = pre(lang);
+  const mail = `<a href="mailto:3318phgy@gmail.com"><b>3318phgy@gmail.com</b></a>`;
+  const body = `
+    <section class="card prose"><h2>${esc(K.howH)}</h2><p>${esc(K.how)}: ${mail}<br />${esc(K.operator)}: <b>Gyungyeun Hwang</b></p></section>
+    <section class="card"><h2>${esc(K.whatH)}</h2><div class="type-list">${K.what.map((w) => `<div><p>${esc(w)}</p></div>`).join("")}</div></section>
+    <section class="card prose"><h2>${esc(K.whenH)}</h2><p>${esc(K.when)}</p></section>
+    <section class="card prose"><h2>🔒 ${esc(K.privH)}</h2><p>${esc(K.priv)}</p></section>`;
+  emit(lang, "/contact", page(lang, { suffix: "/contact", title: K.title, desc: K.desc, lead: K.lead, h1: K.h1, eyebrow: K.eyebrow, crumbs: [{ name: K.label, path: `${P}/contact` }], body }));
+}
+
+for (const lang of LANG_ORDER) { await build(lang); buildContact(lang); }
 
 // ── sitemaps (every edition, with hreflang alternates) ─────────
 const hubs = [["/", "1.0"], ["/figures", "0.8"], ["/parts", "0.8"], ["/fortune", "0.8"], ["/shapes", "0.7"], ["/palaces", "0.7"], ["/books", "0.6"]];
 const leaves = OUT.en.filter((p) => /^\/(figures|parts|fortune)\//.test(p)).map((p) => [p, "0.7"]);
-const legal = [["/about", "0.5"], ["/privacy", "0.3"], ["/terms", "0.3"]];
+const legal = [["/about", "0.5"], ["/contact", "0.4"], ["/privacy", "0.3"], ["/terms", "0.3"]];
 for (const lang of LANG_ORDER) {
   const P = pre(lang);
   const entry = ([s, pr]) => {
