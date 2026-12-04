@@ -15,6 +15,8 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { L, LANG_ORDER, CONTACT } from "./i18n-pages.mjs";
+const GUIDE = {};
+for (const l of ["en", "zh", "es", "fr", "ru", "de", "ja"]) GUIDE[l] = (await import(`./guide-${l}.mjs`)).default;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://myfacefate.com";
@@ -126,7 +128,7 @@ ${menu}
       <h2>${T.moreTitle}</h2>
       <div class="link-grid">
         <a href="${P}/parts">${T.more.parts}</a><a href="${P}/fortune">${T.more.fortune}</a><a href="${P}/figures">${T.more.figures}</a>
-        <a href="${P}/shapes">${T.more.shapes}</a><a href="${P}/palaces">${T.more.palaces}</a><a href="${P}/books">${T.more.books}</a>
+        <a href="${P}/shapes">${T.more.shapes}</a><a href="${P}/palaces">${T.more.palaces}</a><a href="${P}/books">${T.more.books}</a><a href="${P}/guide">📚 ${GUIDE[lang].label}</a>
       </div>
     </section>
     <p class="disclaimer">${esc(T.disclaimer)}</p>
@@ -137,7 +139,7 @@ ${menu}
         <p class="f-logo"><span class="logo-mark sm">相</span> MyFace<em>Fate</em></p>
         <p class="small">${esc(T.footTag)}</p>
       </div>
-      <p class="small links"><a href="${P}/about">${T.about}</a> · <a href="${P}/privacy">${T.privacy}</a> · <a href="${P}/terms">${T.terms}</a> · <a href="${P}/contact">${CONTACT[lang].label}</a> · ${footLangs} · © 2026 MyFaceFate</p>
+      <p class="small links"><a href="${P}/about">${T.about}</a> · <a href="${P}/privacy">${T.privacy}</a> · <a href="${P}/terms">${T.terms}</a> · <a href="${P}/contact">${CONTACT[lang].label}</a> · <a href="${P}/guide">${GUIDE[lang].label}</a> · ${footLangs} · © 2026 MyFaceFate</p>
     </div>
   </footer>
   <script type="module">import { fillAds } from "/js/ads.js"; fillAds();</script>
@@ -327,11 +329,29 @@ function buildContact(lang) {
   emit(lang, "/contact", page(lang, { suffix: "/contact", title: K.title, desc: K.desc, lead: K.lead, h1: K.h1, eyebrow: K.eyebrow, crumbs: [{ name: K.label, path: `${P}/contact` }], body }));
 }
 
-for (const lang of LANG_ORDER) { await build(lang); buildContact(lang); }
+// Guide essays
+function buildGuide(lang) {
+  const G = GUIDE[lang], P = pre(lang);
+  const hubBody = `<section class="card prose"><p>${esc(G.hub.intro)}</p></section>
+    <section class="card"><div class="type-list">${G.items.map((a) => `<div><b><a href="${P}/guide/${a.slug}">${a.emoji} ${esc(a.title)}</a></b><p>${esc(a.desc)}</p><p><a href="${P}/guide/${a.slug}">${esc(G.hub.read)}</a></p></div>`).join("")}</div></section>`;
+  emit(lang, "/guide", page(lang, { suffix: "/guide", title: G.hub.title, desc: G.hub.desc, h1: G.hub.h1, eyebrow: G.hub.eyebrow, crumbs: [{ name: G.label, path: `${P}/guide` }], body: hubBody }));
+  G.items.forEach((a, i) => {
+    const others = G.items.filter((x) => x.slug !== a.slug);
+    const body = `<section class="card prose">${a.ps.map((t) => `<p>${t}</p>`).join("")}</section>${i % 2 === 0 ? adMid : ""}
+    <section class="card"><h2>${esc(G.hub.h1.replace(/^\S+\s/, ""))}</h2><div class="link-grid">${others.map((x) => `<a href="${P}/guide/${x.slug}">${x.emoji} ${esc(x.title)}</a>`).join("")}</div></section>`;
+    emit(lang, `/guide/${a.slug}`, page(lang, {
+      suffix: `/guide/${a.slug}`, title: `${a.title} | MyFaceFate`, desc: a.desc, h1: `${a.emoji} ${esc(a.title)}`, eyebrow: G.label,
+      crumbs: [{ name: G.label, path: `${P}/guide` }, { name: a.title, path: `${P}/guide/${a.slug}` }], body,
+      jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: a.title, inLanguage: L[lang].htmlLang, author: { "@type": "Person", name: "Gyungyeun Hwang" }, publisher: { "@type": "Organization", name: "MyFaceFate" }, mainEntityOfPage: SITE + P + `/guide/${a.slug}`, dateModified: TODAY }],
+    }));
+  });
+}
+
+for (const lang of LANG_ORDER) { await build(lang); buildContact(lang); buildGuide(lang); }
 
 // ── sitemaps (every edition, with hreflang alternates) ─────────
-const hubs = [["/", "1.0"], ["/figures", "0.8"], ["/parts", "0.8"], ["/fortune", "0.8"], ["/shapes", "0.7"], ["/palaces", "0.7"], ["/books", "0.6"]];
-const leaves = OUT.en.filter((p) => /^\/(figures|parts|fortune)\//.test(p)).map((p) => [p, "0.7"]);
+const hubs = [["/", "1.0"], ["/figures", "0.8"], ["/parts", "0.8"], ["/fortune", "0.8"], ["/shapes", "0.7"], ["/palaces", "0.7"], ["/books", "0.6"], ["/guide", "0.8"]];
+const leaves = OUT.en.filter((p) => /^\/(figures|parts|fortune|guide)\//.test(p)).map((p) => [p, "0.7"]);
 const legal = [["/about", "0.5"], ["/contact", "0.4"], ["/privacy", "0.3"], ["/terms", "0.3"]];
 for (const lang of LANG_ORDER) {
   const P = pre(lang);
