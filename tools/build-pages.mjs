@@ -112,7 +112,7 @@ function page({ path, title, desc, lead, h1, eyebrow, crumbs = [], body, jsonld 
   </main>
   <footer class="site-footer"><div class="wrap">
     <p><b>관상도사</b> · 마의상법 · 유장상법 · 신상전편 기반 무료 AI 관상</p>
-    <p class="small"><a href="/about" style="color:inherit">서비스 소개·광고 문의</a> · <a href="/privacy" style="color:inherit">개인정보처리방침</a> · <a href="/terms" style="color:inherit">이용약관</a> · © 2026 관상도사</p>
+    <p class="small"><a href="/about" style="color:inherit">서비스 소개</a> · <a href="/contact" style="color:inherit">문의하기</a> · <a href="/privacy" style="color:inherit">개인정보처리방침</a> · <a href="/terms" style="color:inherit">이용약관</a> · © 2026 관상도사</p>
   </div></footer>
   <script type="module">import { fillAds } from "/js/ads.js?v=${APP_V}"; fillAds();</script>
 </body>
@@ -336,7 +336,7 @@ emit("/books", page({
 // ── 사이트 지도 ──────────────────────────────────────────
 const urls = [["/", "1.0"], ["/figures", "0.8"], ["/parts", "0.8"], ["/fortune", "0.8"], ["/shapes", "0.7"], ["/palaces", "0.7"], ["/books", "0.6"],
   ...OUT.filter((p) => /^\/(figures|parts|fortune)\//.test(p)).map((p) => [p, "0.7"]),
-  ["/about", "0.5"], ["/privacy", "0.3"], ["/terms", "0.3"]];
+  ["/about", "0.5"], ["/contact", "0.4"], ["/privacy", "0.3"], ["/terms", "0.3"]];
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, pr]) => `  <url><loc>${SITE}${p === "/" ? "/" : p}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
