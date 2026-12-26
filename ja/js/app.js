@@ -850,7 +850,7 @@ function renderFigures(filter = "all") {
   $("#figGrid").innerHTML = list.map((f, i) => `
     <article class="card fig">
       <div class="fig-head"><div class="av" style="background:${f.color}22">${f.emoji}</div>
-        <div><h3>${f.name}</h3><div class="meta">${f.era} · ${f.role}</div></div><span class="region">${f.region === "legend" ? "🏛️ 歴史の偉人" : "⭐ 現代のアイコン"}</span></div>
+        <div><h3>${f.name}</h3><div class="meta">${f.era} · ${f.role}</div></div></div>
       <div class="shape">${FACE_SHAPES[f.shape].emoji} ${FACE_SHAPES[f.shape].name} · ${FACE_SHAPES[f.shape].alias}</div>
       <div class="tagrow">${f.parts.map((p) => `<span>${p}</span>`).join("")}</div>
       <p class="clip">${f.text}</p>

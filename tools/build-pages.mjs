@@ -1,7 +1,7 @@
 // =====================================================================
 //  tools/build-pages.mjs — readable article pages for every language edition
 //  Builds, for each language (English at the root, others in /zh /es /fr /ru /de /ja):
-//    /figures, /figures/<id>      35 famous faces (hub + one page each)
+//    /figures, /figures/<id>      10 famous faces (hub + one page each)
 //    /parts,   /parts/<slug>      7 facial features (hub + one page each)
 //    /fortune, /fortune/<id>      10 lucks (hub + one page each)
 //    /shapes  /palaces  /books    Five Element faces · Twelve Palaces · three classics
@@ -215,8 +215,6 @@ async function build(lang) {
     const body = [
       group("legend-m", FIGURES.filter((f) => f.region === "legend" && f.gender === "m")),
       group("legend-f", FIGURES.filter((f) => f.region === "legend" && f.gender === "f")), adMid,
-      group("icon-m", FIGURES.filter((f) => f.region === "icon" && f.gender === "m")),
-      group("icon-f", FIGURES.filter((f) => f.region === "icon" && f.gender === "f")),
     ].join("\n");
     emit(lang, "/figures", page(lang, { suffix: "/figures", title: T.figHub.title, desc: T.figHub.desc, h1: T.figHub.h1, eyebrow: T.figHub.eyebrow, crumbs: [{ name: T.figHub.h1.replace(/^\S+\s/, ""), path: `${P}/figures` }], body }));
   }
