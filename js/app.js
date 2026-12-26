@@ -1,15 +1,15 @@
 // =====================================================================
 //  app.js — 화면 구성 · 카메라 · 업로드 · 결과 렌더링 · 이미지 저장
 // =====================================================================
-import { initAnalyzer, analyzeImage, quickCheck } from "./analyzer.js?v=22";
+import { initAnalyzer, analyzeImage, quickCheck } from "./analyzer.js?v=23";
 import { FaceLandmarker } from "../vendor/mediapipe/vision_bundle.mjs";
-import { buildReading, level } from "./reading.js?v=22";
+import { buildReading, level } from "./reading.js?v=23";
 import {
   BOOKS, PALACES, FIVE_ORGANS, PART_READINGS, FORTUNES, FORTUNE_LINES, MAKEUP_TIPS,
   EAR_TYPES, FACE_SHAPES, METRIC_LABELS, AGE_GROUPS, GENDERS,
-} from "./content.js?v=22";
-import { FIGURES } from "./figures.js?v=22";
-import { fillAds } from "./ads.js?v=22";
+} from "./content.js?v=23";
+import { FIGURES } from "./figures.js?v=23";
+import { fillAds } from "./ads.js?v=23";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,7 +20,7 @@ const state = { shot: null, liveTimer: 0, ear: "auto", analysis: null, reading: 
 // ───────────────────────── 자동 업데이트 ─────────────────────────
 // 사파리 탭을 오래 열어 두면 예전 앱이 계속 돌아갑니다.
 // 새 버전이 올라와 있으면 스스로 화면을 새로 불러와 최신 버전으로 바꿉니다.
-export const APP_VERSION = "22";
+export const APP_VERSION = "23";
 async function latestVersion() {
   try {
     const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
@@ -907,7 +907,7 @@ function renderFigures() {
   $("#figGrid").innerHTML = list.map((f) => `
     <article class="card fig">
       <div class="fig-head"><div class="av" style="background:${f.color}22">${f.emoji}</div>
-        <div><h3>${f.name}</h3><div class="meta">${f.era} · ${f.role}</div></div><span class="region">${f.region === "국내" ? "🇰🇷 국내" : "🌍 해외"}</span></div>
+        <div><h3>${f.name}</h3><div class="meta">${f.era} · ${f.role}</div></div></div>
       <div class="shape">${FACE_SHAPES[f.shape].emoji} ${FACE_SHAPES[f.shape].alias} · ${FACE_SHAPES[f.shape].name}</div>
       <div class="tagrow">${f.parts.map((p) => `<span>${p}</span>`).join("")}</div>
       <p class="clip">${f.text}</p>
