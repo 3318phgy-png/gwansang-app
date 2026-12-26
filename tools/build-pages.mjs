@@ -1,7 +1,7 @@
 // =====================================================================
 //  tools/build-pages.mjs — 검색에 걸리는 정적 페이지 만들기
 //  앱이 쓰는 데이터(js/content.js, js/figures.js)로 아래 페이지를 생성합니다.
-//    /figures, /figures/<id>      인물 관상 (모아 보기 + 22명, 역사 속 인물만)
+//    /figures, /figures/<id>      인물 관상 (모아 보기 + 10명, 역사 속 인물만)
 //    /parts,   /parts/<slug>      부위별 관상 (모아 보기 + 7개)
 //    /fortune, /fortune/<id>      운세별 관상 (모아 보기 + 10개)
 //    /shapes  /palaces  /books    얼굴형(오행) · 십이궁 · 3대 고전
@@ -17,6 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import(join(ROOT, "js/content.js"));
 const { FIGURES } = await import(join(ROOT, "js/figures.js"));
 const { PARTS_ARTICLE, FORTUNE_ARTICLE, BOOKS_ARTICLE } = await import(join(ROOT, "tools/hub-articles.mjs"));
+const FIG_ARTICLES = JSON.parse(readFileSync(join(ROOT, "tools/figure-articles.json"), "utf8")); // 인물별 읽을거리
 const { BOOKS, FACE_SHAPES, PALACES, FIVE_ORGANS, PART_READINGS, EAR_TYPES, FORTUNES, FORTUNE_LINES,
   AGE_LINES, MAKEUP_TIPS, GROOMING_TIPS, METRIC_LABELS } = C;
 
@@ -104,7 +105,7 @@ function page({ path, title, desc, lead, h1, eyebrow, crumbs = [], body, jsonld 
     <section class="more card">
       <h2>📚 관상 백과 더 보기</h2>
       <div class="link-grid">
-        <a href="/parts">👁️ 부위별 관상 보는 법</a><a href="/fortune">🍀 운세별 관상</a><a href="/figures">🌏 인물 관상 22인</a>
+        <a href="/parts">👁️ 부위별 관상 보는 법</a><a href="/fortune">🍀 운세별 관상</a><a href="/figures">🌏 인물 관상 10인</a>
         <a href="/shapes">🧭 오행 얼굴형</a><a href="/palaces">🗺️ 얼굴 지도 십이궁</a><a href="/books">📜 관상학 3대 고전</a>
       </div>
     </section>
@@ -151,7 +152,7 @@ for (const f of FIGURES) {
     <section class="card fig-hero" style="--c:${f.color}">
       <div class="av">${f.emoji}</div>
       <div>
-        <p class="meta">${esc(f.era)} · ${esc(f.role)} · ${f.region === "국내" ? "🇰🇷 국내" : "🌍 해외"} · ${genderWord[f.gender]}</p>
+        <p class="meta">${esc(f.era)} · ${esc(f.role)} · ${genderWord[f.gender]}</p>
         <p class="shape">${shape.emoji} ${esc(shape.alias)} · ${esc(shape.name)}</p>
         <div class="tagrow">${f.parts.map((p) => `<span>${esc(p)}</span>`).join("")}</div>
       </div>
@@ -160,17 +161,14 @@ for (const f of FIGURES) {
       <h2>${esc(f.name)}의 관상 풀이</h2>
       <p>${esc(f.text)}</p>
     </section>
+    ${(FIG_ARTICLES[f.id] || []).map((s) => `<section class="card prose"><h2>${esc(s.h)}</h2>${s.p.map((p) => `<p>${esc(p)}</p>`).join("")}</section>`).join("\n    ")}
     ${adMid}
     <section class="card">
       <h2>관상으로 본 운세</h2>
       ${bars(f.fortunes, f.color)}
-      <p class="note">가장 두드러진 운은 <b>${esc(topFortune[0])}</b>입니다. 운세 이름을 누르면 그 운을 얼굴 어디에서 보는지 알 수 있어요.</p>
+      <p class="note">가장 두드러진 운은 <b>${esc(topFortune[0])}</b>입니다. 이 점수는 얼굴을 잰 값이 아니라, 알려진 인상과 삶을 바탕으로 붙인 재미용 점수예요. 운세 이름을 누르면 그 운을 얼굴 어디에서 보는지 알 수 있어요.</p>
     </section>
-    <section class="card prose">
-      <h2>${shape.emoji} ${esc(shape.name)}이란?</h2>
-      <p>${esc(shape.text)}</p>
-      <p><a href="/shapes#${f.shape}">오행 얼굴형 전체 보기 →</a></p>
-    </section>
+    <section class="card"><p class="note">얼굴형: <a href="/shapes#${f.shape}">${shape.emoji} ${esc(shape.name)} 설명 보기 →</a></p></section>
     <section class="card">
       <h2>비슷한 관상의 인물</h2>
       <div class="link-grid">${related.map((x) => `<a href="/figures/${x.id}">${x.emoji} ${esc(x.name)} <small>${esc(FACE_SHAPES[x.shape].alias)}</small></a>`).join("")}</div>
@@ -191,16 +189,14 @@ for (const f of FIGURES) {
   const group = (title, list) => `<section class="card"><h2>${title} <small>${list.length}명</small></h2><div class="fig-list">${list.map((f) => `
       <a class="fig-item" href="/figures/${f.id}" style="--c:${f.color}"><span class="av">${f.emoji}</span><span><b>${esc(f.name)}</b><small>${esc(f.role)} · ${esc(FACE_SHAPES[f.shape].alias)}</small></span></a>`).join("")}</div></section>`;
   const body = [
-    group("🇰🇷 국내 · 남성", FIGURES.filter((f) => f.region === "국내" && f.gender === "m")),
-    group("🇰🇷 국내 · 여성", FIGURES.filter((f) => f.region === "국내" && f.gender === "f")),
+    group("남성", FIGURES.filter((f) => f.gender === "m")),
     adMid,
-    group("🌍 해외 · 남성", FIGURES.filter((f) => f.region === "해외" && f.gender === "m")),
-    group("🌍 해외 · 여성", FIGURES.filter((f) => f.region === "해외" && f.gender === "f")),
+    group("여성", FIGURES.filter((f) => f.gender === "f")),
   ].join("\n");
   emit("/figures", page({
-    path: "/figures", title: "인물 관상 22인 · 역사 속 위인의 얼굴로 본 성공 비결 | 관상도사",
-    desc: "세종대왕, 이순신, 유관순부터 링컨, 아인슈타인, 오드리 헵번까지 역사 속 국내외 위인 22인의 관상을 3대 관상 고전으로 풀어 봤어요.",
-    h1: "🌏 인물 관상 22인", eyebrow: "인물 관상 리서치", crumbs: [{ name: "인물 관상", path: "/figures" }], body,
+    path: "/figures", title: "인물 관상 10인 · 역사 속 위인의 얼굴로 본 성공 비결 | 관상도사",
+    desc: "다빈치, 셰익스피어, 모차르트부터 나이팅게일, 마리 퀴리까지 세계가 기억하는 역사 속 인물 10인의 관상을 3대 관상 고전으로 풀어 봤어요.",
+    h1: "🌏 인물 관상 10인", eyebrow: "인물 관상 리서치", crumbs: [{ name: "인물 관상", path: "/figures" }], body,
   }));
 }
 
@@ -336,7 +332,7 @@ emit("/books", page({
 // ── 사이트 지도 ──────────────────────────────────────────
 const urls = [["/", "1.0"], ["/figures", "0.8"], ["/parts", "0.8"], ["/fortune", "0.8"], ["/shapes", "0.7"], ["/palaces", "0.7"], ["/books", "0.6"],
   ...OUT.filter((p) => /^\/(figures|parts|fortune)\//.test(p)).map((p) => [p, "0.7"]),
-  ["/about", "0.5"], ["/contact", "0.4"], ["/privacy", "0.3"], ["/terms", "0.3"]];
+  ["/method", "0.7"], ["/about", "0.5"], ["/contact", "0.4"], ["/privacy", "0.3"], ["/terms", "0.3"]];
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, pr]) => `  <url><loc>${SITE}${p === "/" ? "/" : p}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
