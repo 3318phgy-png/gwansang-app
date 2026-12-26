@@ -17,6 +17,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { L, LANG_ORDER, CONTACT } from "./i18n-pages.mjs";
 const GUIDE = {};
 for (const l of ["en", "zh", "es", "fr", "ru", "de", "ja"]) GUIDE[l] = (await import(`./guide-${l}.mjs`)).default;
+// Longer articles for the famous-face pages: { id: { s: [{ h, p: [] }], src: [[label, url]] } } (src only in the English file)
+const FIG_ART = {};
+for (const l of ["en", "zh", "es", "fr", "ru", "de", "ja"]) FIG_ART[l] = (await import(`./figure-articles-${l}.mjs`)).default;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://myfacefate.com";
@@ -172,6 +175,13 @@ async function build(lang) {
     const shape = FACE_SHAPES[f.shape];
     const related = FIGURES.filter((x) => x.id !== f.id && (x.shape === f.shape || x.region === f.region))
       .sort((a, b) => (b.shape === f.shape) - (a.shape === f.shape)).slice(0, 6);
+    const art = FIG_ART[lang]?.[f.id];
+    const src = FIG_ART.en[f.id]?.src;
+    const secs = (list) => list.map((x) => `
+    <section class="card prose">
+      <h2>${esc(x.h)}</h2>
+${x.p.map((t) => `      <p>${esc(t)}</p>`).join("\n")}
+    </section>`).join("");
     const top = Object.entries(f.fortunes).sort((a, b) => b[1] - a[1])[0];
     const body = `
     <section class="card fig-hero" style="--c:${f.color}">
@@ -185,8 +195,8 @@ async function build(lang) {
     <section class="card prose">
       <h2>${esc(T.fig.h2Reading(f.name))}</h2>
       <p>${esc(f.text)}</p>
-    </section>
-    ${adMid}
+    </section>${art ? secs(art.s.slice(0, 2)) : ""}
+    ${adMid}${art ? secs(art.s.slice(2)) : ""}
     <section class="card">
       <h2>${esc(T.fig.h2Lucks)}</h2>
       ${bars(f.fortunes, f.color)}
@@ -197,7 +207,11 @@ async function build(lang) {
       <p>${esc(shape.text)}</p>
       <p><a href="${P}/shapes#${f.shape}">${esc(T.fig.allShapes)}</a></p>
     </section>
-    <section class="card">
+${art && src ? `    <section class="card">
+      <h2>${esc(T.fig.h2Sources)}</h2>
+      <ul>${src.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul>
+    </section>
+` : ""}    <section class="card">
       <h2>${esc(T.fig.h2Similar)}</h2>
       <div class="link-grid">${related.map((x) => `<a href="${P}/figures/${x.id}">${x.emoji} ${esc(x.name)} <small>${esc(FACE_SHAPES[x.shape].alias)}</small></a>`).join("")}</div>
     </section>`;
